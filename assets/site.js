@@ -32,20 +32,21 @@
     return;
   }
   const params=new URLSearchParams(location.search), query=params.get('search')||'', cuisine=params.get('cuisine'),meal=params.get('meal');
-  const home=!query&&!cuisines[cuisine]&&!['breakfast','lunch','dinner'].includes(meal)&&!params.has('browse');
+  const mealKeys=['breakfast','lunch','dinner','desserts'];
+  const home=!query&&!cuisines[cuisine]&&!mealKeys.includes(meal)&&!params.has('browse');
   const selected=cuisines[cuisine];
   document.querySelector('#home-hero').hidden=!home;
   const collection=document.querySelector('#collection-banner');collection.hidden=home;
   if(!home){
     const title=query?'Search results for “'+query+'”':selected?selected.name:meal?meal[0].toUpperCase()+meal.slice(1):'All recipes';
     collection.querySelector('h1').textContent=title+'.';
-    collection.querySelector('p').textContent=query?'Explore your matching K’s Kitchen recipes.':selected?.description||'Find something delicious to make.';
+    collection.querySelector('p').textContent=query?'Explore your matching K’s Kitchen recipes.':(meal==='desserts'?cuisines.desserts.description:selected?.description)||'Find something delicious to make.';
     document.title=title+" | K’s Kitchen";
   }
-  const catalog=recipes.filter(r=>(!cuisine||!selected||r.cuisineKey===cuisine)&&(!query||match(r,query))&&(!meal||!['breakfast','lunch','dinner'].includes(meal)||(meal==='dinner'?r.cuisineKey!=='desserts':(r.tags||[]).some(t=>t.toLowerCase()===meal)||r.category?.toLowerCase()===meal)));
+  const catalog=recipes.filter(r=>(!cuisine||!selected||r.cuisineKey===cuisine)&&(!query||match(r,query))&&(!mealKeys.includes(meal)||(meal==='desserts'?r.cuisineKey==='desserts':meal==='dinner'?r.cuisineKey!=='desserts':(r.tags||[]).some(t=>t.toLowerCase()===meal)||r.category?.toLowerCase()===meal)));
   const grid=document.getElementById('recipe-grid'), results=document.getElementById('filter-results'), liveSearch=document.getElementById('catalog-search');
   const filters=['cuisine','category','protein','method','diet'];
-  const select={};filters.forEach(k=>{const el=document.getElementById(k+'-filter');select[k]=el;const vals=[...new Set(catalog.flatMap(r=>Array.isArray(r[k])?r[k]:[r[k]]).filter(Boolean))].sort();el.innerHTML='<option value="">All '+({cuisine:'cuisines',category:'categories',protein:'proteins',method:'methods',diet:'diets'}[k])+'</option>'+vals.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');if(vals.length<2)el.closest('label').hidden=true;el.addEventListener('change',render)});
+  const select={};filters.forEach(k=>{const el=document.getElementById(k+'-filter');select[k]=el;const vals=[...new Set(catalog.filter(r=>k!=='cuisine'||r.cuisineKey!=='desserts').flatMap(r=>Array.isArray(r[k])?r[k]:[r[k]]).filter(Boolean))].sort();el.innerHTML='<option value="">All '+({cuisine:'cuisines',category:'categories',protein:'proteins',method:'methods',diet:'diets'}[k])+'</option>'+vals.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');if(vals.length<2)el.closest('label').hidden=true;el.addEventListener('change',render)});
   function render(){
     const q=liveSearch.value.trim(), items=catalog.filter(r=>(!q||match(r,q))&&filters.every(k=>!select[k].value||(Array.isArray(r[k])?r[k].includes(select[k].value):r[k]===select[k].value)));
     results.textContent=items.length+' '+(items.length===1?'recipe':'recipes')+' · '+items.filter(r=>r.href).length+' ready to cook. Nutrition figures are estimates per serving or item.';
@@ -53,6 +54,6 @@
   }
   liveSearch.oninput=render;document.getElementById('clear-filters').onclick=()=>{filters.forEach(k=>select[k].value='');liveSearch.value='';render()};
   const featured=recipes.find(r=>slug(r)==='Thai-Basil-Beef');document.querySelector('#hero-feature').href=root+featured.href;
-  document.querySelector('#cuisine-grid').innerHTML=Object.entries(cuisines).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,c])=>'<a href="'+root+'index.html?cuisine='+k+'">'+esc(c.name)+'</a>').join('');
+  document.querySelector('#cuisine-grid').innerHTML=Object.entries(cuisines).filter(([k])=>k!=='desserts').sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,c])=>'<a href="'+root+'index.html?cuisine='+k+'">'+esc(c.name)+'</a>').join('');
   render();imgFallback(document);
 })();
