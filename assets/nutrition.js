@@ -1,0 +1,31 @@
+// Rounded working estimates for design review, not verified nutrition facts.
+// Order: calories, protein, carbohydrates, fat, fiber, total sugar.
+window.KS_NUTRITION = {
+"Classic-Smash-Burger-Bowl-Beef":{serv:4,n:[250,22,2,17,0,0],note:"85/15 beef; excludes optional toppings and oil."},
+"Crispy-Breakfast-Potatoes":{serv:4,n:[200,4,32,7,4,2],note:"Yukon Gold potatoes, all oil and smoked paprika seasoning."},
+"Homemade-Chicken-Nuggets":{serv:4,n:[350,43,24,10,1,1],note:"Chicken breast, panko and flour; assumes most coating and oil are retained."},
+"Steak-and-Frites":{serv:2,n:[860,63,61,44,7,4],note:"Two 10 oz strip steaks, all potatoes and oil; cut and trimming affect estimates."},
+"Honey-Garlic-Chicken":{serv:4,n:[240,23,15,10,0,13],note:"Skinless thighs, all honey, soy sauce and oil; excludes optional garnishes."},
+"Skillet-Ground-Chicken-Wontons":{serv:4,n:[370,26,36,13,1,1],note:"35 wrappers, ground chicken, egg, both oils; excludes optional fillings and dipping sauce."},
+"Chewy-Pumpkin-Dark-Chocolate-Chunk-Cookies":{serv:18,unit:"cookie",exact:true,n:[165,2,24,7,1,15],note:"18 cookies, dairy-free butter and dark chocolate; per cookie."},
+"Greek-Beef-Bowls":{serv:4,n:[620,42,49,29,5,5],note:"Lean ground beef, white rice and all lemon-tahini sauce; excludes optional pita."},
+"Greek-Salad":{serv:4,n:[245,8,13,19,4,6],note:"Medium produce, 140 g feta, olives and all dressing."},
+"Beef-Keema":{serv:4,n:[300,25,11,18,3,4],note:"Lean beef, ¾ cup peas, olive oil; excludes rice or bread."},
+"Coconut-Chickpea-Curry":{serv:4,n:[390,12,37,23,10,8],note:"Two drained cans of chickpeas, full-fat coconut milk, water; excludes optional sugar and sides."},
+"Garlic-Naan":{serv:6,unit:"naan",n:[180,5,33,4,1,1],note:"Six flatbreads made with flour, dairy-free yogurt and oil."},
+"Sweet-and-Spicy-Gobi":{serv:4,n:[135,4,15,7,5,7],note:"One medium cauliflower, two tomatoes, oil and sugar."},
+"Tandoori-Chicken":{serv:4,n:[310,39,5,15,1,2],note:"1¾ lb skinless thighs and Greek yogurt; assumes marinade retained."},
+"Bolognese":{serv:4,n:[310,23,7,21,1,3],note:"85/15 beef and olive oil; sauce only, excludes pasta."},
+"Homemade-Baked-Ziti":{serv:6,exact:true,n:[550,35,57,22,5,9],note:"Lean beef, 12 oz dry pasta, marinara and all cheeses."},
+"Pasta-Fagioli":{serv:6,n:[350,24,42,10,10,8],note:"Includes optional lean ground beef, both drained cans of beans and one cup dry pasta."},
+"Black-Bean-Turkey-Nachos":{serv:6,n:[660,35,66,29,8,13],note:"Assumes a 10 oz bag of chips, lean turkey, regular cheese and Greek yogurt; excludes unmeasured toppings."},
+"Chicken-Enchiladas-Homemade-Sauce":{serv:4,n:[610,56,58,17,8,5],note:"Cooked chicken breast, eight medium flour tortillas and all sauce; excludes optional cheese."},
+"Chicken-Tortilla-Soup":{serv:6,n:[250,29,25,6,6,5],note:"Chicken breast, beans, vegetables and broth; excludes unmeasured toppings."},
+"Chili-Lime-Chicken":{serv:4,n:[650,47,69,23,11,8],note:"Chicken breast, white rice, drained beans, medium avocado and all oil; no optional honey."},
+"Guacamole":{serv:6,n:[130,2,8,12,5,1],note:"Three medium avocados, onion and lime; excludes optional tomato."},
+"Honey-Chipotle-Chicken":{serv:4,n:[310,40,21,8,1,18],note:"Chicken breast, honey, adobo and all oil; excludes sides."},
+"Mexican-Black-Beans":{serv:4,n:[100,5,15,3,5,1],note:"One 15 oz can yields roughly 255 g drained beans; water, oil and spices."},
+"Slow-Cooker-Carne-Asada":{serv:6,n:[340,33,5,21,1,3],note:"2¼ lb trimmed chuck roast, citrus and oil; excludes tortillas and toppings."},
+"Stovetop-Thai-Red-Curry-Chicken":{serv:4,exact:true,n:[460,35,14,32,3,6],note:"Skinless thighs, full-fat coconut milk, vegetables and curry paste; excludes unmeasured rice."},
+"Thai-Basil-Beef":{serv:4,n:[310,22,8,21,1,5],note:"85/15 beef and coconut aminos; excludes unmeasured rice, cucumber and optional egg."}
+};
